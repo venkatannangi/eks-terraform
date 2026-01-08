@@ -1,0 +1,28 @@
+variable "create_nat_gateway" {
+  description = "Whether to create NAT Gateway"
+  type        = bool
+  default     = true
+}
+
+variable "name_prefix" {
+  description = "Prefix for resource names"
+  type        = string
+  default     = "eks"
+}
+
+variable "public_subnet_id" {
+  description = "ID of the public subnet where NAT Gateway will be created"
+  type        = string
+}
+
+variable "private_route_table_ids" {
+  description = "List of private route table IDs to add NAT Gateway route"
+  type        = list(string)
+  default     = []
+}
+
+variable "tags" {
+  description = "Additional tags for NAT Gateway resources"
+  type        = map(string)
+  default     = {}
+}

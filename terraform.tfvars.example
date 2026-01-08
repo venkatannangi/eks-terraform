@@ -1,0 +1,123 @@
+# =============================================================================
+# EKS Terraform Configuration Example
+# =============================================================================
+# Copy this file to terraform.tfvars and customize for your environment
+# cp terraform.tfvars.example terraform.tfvars
+
+# =============================================================================
+# BASIC CONFIGURATION
+# =============================================================================
+
+# AWS region where resources will be created
+aws_region = "eu-west-1"
+
+# Name for the EKS cluster
+cluster_name = "my-simple-eks-cluster"
+
+# Environment name (dev, staging, prod, etc.)
+environment = "development"
+
+# Kubernetes version (1.28, 1.29, 1.30, 1.31, 1.32)
+kubernetes_version = "1.31"
+
+# =============================================================================
+# NETWORKING
+# =============================================================================
+
+# VPC name tag filter to identify your existing VPC
+vpc_name_filter = "main-vpc"
+
+# Whether to create NAT Gateway for private subnet internet access
+create_nat_gateway = true
+
+# =============================================================================
+# CLUSTER ACCESS
+# =============================================================================
+
+# Enable public access to EKS cluster endpoint
+cluster_endpoint_public_access = true
+
+# Enable private access to EKS cluster endpoint
+cluster_endpoint_private_access = true
+
+# List of CIDR blocks that can access the public endpoint
+# Default: ["0.0.0.0/0"] allows access from anywhere
+# Recommended: Restrict to your IP for security
+# Example: ["1.2.3.4/32", "5.6.7.8/32"]
+cluster_endpoint_public_access_cidrs = ["0.0.0.0/0"]
+
+# Grant the cluster creator admin permissions
+enable_cluster_creator_admin_permissions = true
+
+# Authentication mode: "API", "API_AND_CONFIG_MAP", or "CONFIG_MAP"
+authentication_mode = "API_AND_CONFIG_MAP"
+
+# =============================================================================
+# NODE GROUP CONFIGURATION
+# =============================================================================
+
+# EC2 instance types for worker nodes
+# Options: t3.small, t3.medium, t3.large, m5.large, etc.
+node_instance_types = ["t3.medium"]
+
+# Minimum number of nodes in the node group
+node_group_min_size = 1
+
+# Maximum number of nodes in the node group
+node_group_max_size = 3
+
+# Desired number of nodes in the node group
+node_group_desired_size = 2
+
+# =============================================================================
+# SECURITY
+# =============================================================================
+
+# Enable KMS encryption for EKS cluster secrets
+enable_kms_encryption = true
+
+# KMS key deletion window in days (7-30)
+kms_deletion_window = 10
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+
+# Control plane logging types to enable
+# Options: "api", "audit", "authenticator", "controllerManager", "scheduler"
+cluster_enabled_log_types = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
+
+# CloudWatch log retention in days
+# Valid values: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, etc.
+cloudwatch_log_group_retention_in_days = 7
+
+# =============================================================================
+# TAGGING
+# =============================================================================
+
+# Common tags applied to all resources
+common_tags = {
+  Project     = "EKS-Terraform"
+  ManagedBy   = "Terraform"
+  Environment = "development"
+  Team        = "DevOps"
+  CostCenter  = "Engineering"
+}
+
+# =============================================================================
+# COST OPTIMIZATION EXAMPLES
+# =============================================================================
+
+# For development/testing environments, consider:
+# - Using smaller instances: node_instance_types = ["t3.small"]
+# - Reducing node count: node_group_desired_size = 1
+# - Shorter log retention: cloudwatch_log_group_retention_in_days = 1
+# - Disable NAT Gateway: create_nat_gateway = false (if not needed)
+# - Disable KMS encryption: enable_kms_encryption = false (for testing only)
+
+# For production environments, consider:
+# - Using larger instances: node_instance_types = ["t3.large", "t3.xlarge"]
+# - Higher node count: node_group_min_size = 3, node_group_desired_size = 5
+# - Longer log retention: cloudwatch_log_group_retention_in_days = 30
+# - Restrict public access: cluster_endpoint_public_access_cidrs = ["YOUR_IP/32"]
+# - Enable all logging: cluster_enabled_log_types = ["api", "audit", ...]
